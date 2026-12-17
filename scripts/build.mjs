@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = join(ROOT, "dist");
+const OUT = join(ROOT, "img");
 const USER = process.env.PROFILE_USER || "nicolasdesenv";
 const TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
 const PYTHON = process.env.PYTHON || "python3";
