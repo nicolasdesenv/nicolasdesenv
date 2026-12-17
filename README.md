@@ -1,32 +1,32 @@
-<a href="https://cushcreative.com.br">
-  <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/header-dark-mobile.svg">
-    <source media="(max-width: 600px)" srcset="./assets/header-light-mobile.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg">
-    <img alt="Nicolas Kennedy, fundador da Cush Creative. Música, marca e vídeo para artistas, criadores e empresas." src="./assets/header-light.svg" width="100%">
-  </picture>
-</a>
+<div align="center">
 
-<a href="https://cushcreative.com.br">
-  <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/house-dark-mobile.svg">
-    <source media="(max-width: 600px)" srcset="./assets/house-light-mobile.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/house-dark.svg">
-    <img alt="Estúdio de música, Ateliê, Sala de edição e Oficina" src="./assets/house-light.svg" width="100%">
-  </picture>
-</a>
+# Nicolas Kennedy
 
-<a href="https://cushcreative.com.br">
-  <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/closing-dark-mobile.svg">
-    <source media="(max-width: 600px)" srcset="./assets/closing-light-mobile.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/closing-dark.svg">
-    <img alt="Entra. A casa é sua." src="./assets/closing-light.svg" width="100%">
-  </picture>
-</a>
+### Fundador da Cush Creative
 
-<p align="center"><sub>
-  <a href="https://cushcreative.com.br">cushcreative.com.br</a> &nbsp;·&nbsp;
-  <a href="https://instagram.com/cush.creative">@cush.creative</a> &nbsp;·&nbsp;
-  <a href="https://www.linkedin.com/in/nicolas-kennedy-belarmino-dos-santos-8920a736b/">LinkedIn</a>
-</sub></p>
+Música, marca e vídeo para artistas, criadores e empresas. No tempo livre, ferramentas para a comunidade.
+
+[Cush Creative](https://cushcreative.com.br) · [KAIZAI](https://kaizai.com.br/) · [Spotify](https://open.spotify.com/intl-pt/artist/125ql6PsENg6fQ3FMyUQPt) · [Instagram](https://instagram.com/cush.creative) · [LinkedIn](https://www.linkedin.com/in/nicolas-kennedy-belarmino-dos-santos-8920a736b/)
+
+</div>
+
+---
+
+## Cush Creative
+
+**O lar dos artistas.** Estúdio de música, marca e vídeo. O site é uma casa: cada porta é um serviço.
+
+[![Entrada do site da Cush Creative](assets/cush-creative.jpg)](https://cushcreative.com.br)
+
+**[Site](https://cushcreative.com.br)** · **[Instagram](https://instagram.com/cush.creative)** · **[Pedir orçamento](https://cushcreative.com.br)**
+
+---
+
+## Outras coisas que fiz
+
+| Projeto | O que faz |
+| :--- | :--- |
+| **[creative-for-linux](https://github.com/nicolasdesenv/creative-for-linux)** | Photoshop, Illustrator, Lightroom e outros apps web da Adobe no Linux como app nativo |
+| **[appbay-launchpad](https://github.com/nicolasdesenv/appbay-launchpad)** | Launcher no estilo Launchpad do macOS para o KDE Plasma 6 |
+| **[valorant-linux-compatibility](https://github.com/nicolasdesenv/valorant-linux-compatibility)** | Pesquisa e scripts sobre o Valorant no Linux |
+| **[dual-boot-hibernation](https://github.com/nicolasdesenv/dual-boot-hibernation)** | Hiberna o Linux, reinicia no Windows e volta com tudo aberto |
