@@ -249,7 +249,7 @@ ${backdrop(t, W, H)}
   ${logo}
 </g>
 <g transform="translate(${tx} ${ty})">
-  <g class="rise" style="animation-delay:1.2s">${d.text("isb", COPY.role, `x="0" y="0" font-size="14" letter-spacing="4.2" class="isb accent"`)}</g>
+  <g class="rise" style="animation-delay:1.2s">${d.text("isb accent", COPY.role, `x="0" y="0" font-size="14" letter-spacing="4.2"`)}</g>
   <g class="ink" style="animation-delay:1.35s">${d.text("ys", COPY.first, `x="-4" y="${nameSize + 6}" font-size="${nameSize}" letter-spacing="-1"`)}</g>
   <g class="ink" style="animation-delay:1.55s">${d.text("ys", COPY.last, `x="-4" y="${nameSize * 2 + 2}" font-size="${nameSize}" letter-spacing="-1"`)}</g>
   <g class="rise" style="animation-delay:1.9s">
