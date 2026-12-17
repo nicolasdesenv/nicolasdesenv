@@ -4,18 +4,8 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = join(ROOT, "img");
-const USER = process.env.PROFILE_USER || "nicolasdesenv";
-const TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
+const OUT = join(ROOT, "assets");
 const PYTHON = process.env.PYTHON || "python3";
-
-const FEATURED = ["valorant-linux-compatibility", "creative-for-linux", "appbay-launchpad", "dual-boot-hibernation"];
-const DESCRIPTIONS = {
-  "valorant-linux-compatibility": "Pesquisa e scripts sobre a compatibilidade do Valorant no Linux.",
-  "creative-for-linux": "Photoshop, Illustrator, Lightroom e outros apps web da Adobe rodando no Linux como app nativo.",
-  "appbay-launchpad": "Launcher no estilo Launchpad do macOS para o KDE Plasma 6.",
-  "dual-boot-hibernation": "Hiberna o Linux, reinicia no Windows e volta com tudo aberto. CachyOS, niri e Secure Boot.",
-};
 
 const COPY = {
   role: "FUNDADOR · CUSH CREATIVE",
@@ -23,8 +13,6 @@ const COPY = {
   last: "Kennedy",
   lede: ["Música, marca e vídeo para", "artistas, criadores e empresas."],
   site: "CUSHCREATIVE.COM.BR",
-  workshopTitle: "Projetos",
-  ledgerTitle: "Contribuições",
   closing: "Entra. A casa é sua.",
   contact: "CUSHCREATIVE.COM.BR   ·   @CUSH.CREATIVE",
 };
@@ -56,7 +44,6 @@ const THEMES = {
     folha: "#22160E",
     grain: 0.09,
     vignette: 0.55,
-    levels: ["#21160F", "#4A3016", "#8A5A1E", "#D18F35", "#FFCF7A"],
     frame: "#24170F",
     floor: "#160E09",
   },
@@ -73,18 +60,14 @@ const THEMES = {
     folha: "#22160E",
     grain: 0.12,
     vignette: 0,
-    levels: ["#E6DCC8", "#F1CB8A", "#E8A23A", "#E2442F", "#1B1A1F"],
     frame: "#D9C8A8",
     floor: "#E6DAC3",
   },
 };
 
 const EASE = "cubic-bezier(.2,0,0,1)";
-const SPRING = "cubic-bezier(.3,1.5,.5,1)";
-const MONTHS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const fmt = (n) => n.toLocaleString("pt-BR");
 const r1 = (n) => Math.round(n * 10) / 10;
 
 function rng(seed) {
@@ -156,7 +139,7 @@ function grainDefs(t, id = "grain") {
 <radialGradient id="vig" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="${t.vignette}"/></radialGradient>`;
 }
 
-function backdrop(t, w, h, rx = 26) {
+function backdrop(t, w, h, rx = 0) {
   return `<rect width="${w}" height="${h}" rx="${rx}" fill="${t.bg}"/>
 <rect width="${w}" height="${h}" rx="${rx}" filter="url(#grain)"/>
 ${t.vignette ? `<rect width="${w}" height="${h}" rx="${rx}" fill="url(#vig)"/>` : ""}`;
@@ -396,164 +379,6 @@ ${doors}`;
   return d.render(W, H, body, style, "A casa: Estúdio de música, Ateliê, Sala de edição e Oficina");
 }
 
-function wrap(text, max, lines) {
-  const words = String(text || "").split(/\s+/).filter(Boolean);
-  const out = [""];
-  for (const w of words) {
-    const cur = out[out.length - 1];
-    if ((cur + " " + w).trim().length > max) {
-      if (out.length === lines) {
-        out[out.length - 1] = cur.replace(/[\s,.;:—-]*$/, "") + "…";
-        return out;
-      }
-      out.push(w);
-    } else out[out.length - 1] = (cur + " " + w).trim();
-  }
-  return out;
-}
-
-function workshop(t, repos, mobile) {
-  const d = new Doc(t);
-  const W = mobile ? 600 : 1200;
-  const pad = mobile ? 44 : 64;
-  const top = 132;
-  const rowH = mobile ? 168 : 112;
-  const H = top + repos.length * rowH + 36;
-  const rows = repos
-    .map((r, i) => {
-      const y = top + i * rowH;
-      const desc = DESCRIPTIONS[r.name] || r.description || "";
-      const lines = wrap(desc, mobile ? 44 : 104, mobile ? 2 : 1);
-      const meta = [r.primaryLanguage?.name, `★ ${r.stargazerCount}`, r.isFork ? "FORK" : null].filter(Boolean).join("   ·   ").toUpperCase();
-      const num = String(i + 1).padStart(2, "0");
-      const nx = pad + (mobile ? 70 : 96);
-      return `<g class="row" style="animation-delay:${(0.35 + i * 0.14).toFixed(2)}s">
-  ${roughH(pad, W - pad, y, 2, 60 + i, t.rule + "55")}
-  ${d.text("ys accent", num, `x="${pad}" y="${y + 58}" font-size="${mobile ? 38 : 46}"`)}
-  ${d.text("fr", r.name, `x="${nx}" y="${y + 46}" font-size="${mobile ? 27 : 30}" letter-spacing="-.3"`)}
-  ${lines.map((l, k) => d.text("is muted", l, `x="${nx}" y="${y + (mobile ? 80 : 78) + k * 25}" font-size="${mobile ? 19 : 17}"`)).join("")}
-  ${mobile
-    ? d.text("isb muted", meta, `x="${nx}" y="${y + 80 + lines.length * 25 + 16}" font-size="12" letter-spacing="2.6"`)
-    : d.text("isb muted", meta, `x="${W - pad}" y="${y + 44}" font-size="12" letter-spacing="2.6" text-anchor="end"`)}
-</g>`;
-    })
-    .join("\n");
-  const body = `
-<defs>${grainDefs(t)}</defs>
-${backdrop(t, W, H)}
-<g class="ink" style="animation-delay:.25s">${d.text("fi", COPY.workshopTitle, `x="${pad - 2}" y="92" font-size="${mobile ? 40 : 44}"`)}</g>
-${rows}
-<g class="fade" style="animation-delay:.9s">${roughH(pad, W - pad, top + repos.length * rowH, 2, 99, t.rule + "55")}</g>`;
-  const style = `.row{animation:row 1.2s ${EASE} both}@keyframes row{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}`;
-  return d.render(W, H, body, style, `Projetos: ${repos.map((r) => r.name).join(", ")}`);
-}
-
-function stats(days) {
-  const today = new Date().toISOString().slice(0, 10);
-  const valid = days.filter((x) => x.date <= today);
-  let longest = 0, run = 0;
-  for (const x of valid) {
-    run = x.contributionCount > 0 ? run + 1 : 0;
-    longest = Math.max(longest, run);
-  }
-  let current = 0, i = valid.length - 1;
-  if (i >= 0 && valid[i].contributionCount === 0) i--;
-  for (; i >= 0 && valid[i].contributionCount > 0; i--) current++;
-  return { longest, current, active: valid.filter((x) => x.contributionCount > 0).length };
-}
-
-const LEVEL = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
-
-function ledger(t, cal, mobile) {
-  const d = new Doc(t);
-  const W = mobile ? 600 : 1200;
-  const weeks = mobile ? cal.weeks.slice(-24) : cal.weeks;
-  const step = mobile ? 21 : 19.6, cell = mobile ? 16 : 15;
-  const gx = mobile ? 84 : 98, gy = mobile ? 168 : 176;
-  const gridW = weeks.length * step;
-  const s = stats(cal.weeks.flatMap((w) => w.contributionDays));
-  const r = rng(5);
-
-  let last = -1;
-  const months = weeks
-    .map((w, wi) => {
-      const m = Number(w.contributionDays[0].date.slice(5, 7)) - 1;
-      if (m === last) return "";
-      last = m;
-      if (wi === 0 && weeks[2] && Number(weeks[2].contributionDays[0].date.slice(5, 7)) - 1 !== m) return "";
-      if (wi > weeks.length - 3) return "";
-      return d.text("fi muted", MONTHS[m], `x="${r1(gx + wi * step)}" y="${gy - 16}" font-size="16"`);
-    })
-    .join("");
-
-  const cells = weeks
-    .map((w, wi) =>
-      w.contributionDays
-        .map((x) => {
-          const lv = LEVEL[x.contributionLevel] ?? 0;
-          const cx = gx + wi * step, cy = gy + x.weekday * step;
-          const rot = ((r() - 0.5) * 9).toFixed(1);
-          const sz = cell + (r() - 0.5) * 1.6;
-          const delay = (0.3 + wi * 0.022 + x.weekday * 0.01).toFixed(3);
-          return `<g transform="rotate(${rot} ${r1(cx + cell / 2)} ${r1(cy + cell / 2)})"><rect class="c" style="animation-delay:${delay}s" x="${r1(cx)}" y="${r1(cy)}" width="${r1(sz)}" height="${r1(sz)}" rx="3" fill="${t.levels[lv]}"><title>${x.contributionCount} em ${x.date.split("-").reverse().join("/")}</title></rect></g>`;
-        })
-        .join("")
-    )
-    .join("");
-
-  const days = [["seg", 1], ["qua", 3], ["sex", 5]].map(([n, k]) => d.text("fi muted", n, `x="${gx - 16}" y="${gy + k * step + 12}" font-size="15" text-anchor="end"`)).join("");
-
-
-  const kpis = [
-    [fmt(cal.totalContributions), "CONTRIBUIÇÕES NO ANO"],
-    [String(s.longest), "DIAS SEGUIDOS, NO MÁXIMO"],
-    [String(s.current), s.current === 1 ? "DIA SEGUIDO, AGORA" : "DIAS SEGUIDOS, AGORA"],
-    [fmt(s.active), "DIAS COM CONTRIBUIÇÃO"],
-  ];
-  const cols = mobile ? 2 : 4;
-  const kW = (mobile ? W - 2 * 44 : gridW) / cols;
-  const kx0 = mobile ? 44 : gx;
-  const ky0 = gy + 7 * step + (mobile ? 130 : 92);
-  const kpi = kpis
-    .map(([v, l], i) => {
-      const c = i % cols, rr = Math.floor(i / cols);
-      const x = kx0 + c * kW + (c ? 28 : 0);
-      const y = ky0 + rr * 108;
-      return `<g class="rise" style="animation-delay:${(1.5 + i * 0.12).toFixed(2)}s">
-  ${c ? roughV(kx0 + c * kW, y - 52, y + 26, 1.6, 80 + i, t.rule + "55") : ""}
-  ${d.text(i === 0 ? "ys accent" : "ys", v, `x="${x}" y="${y}" font-size="${mobile ? 50 : 54}" letter-spacing="-1"`)}
-  ${d.text("isb muted", l, `x="${x}" y="${y + 28}" font-size="${mobile ? 11 : 11.5}" letter-spacing="2.2"`)}
-</g>`;
-    })
-    .join("");
-  const H = ky0 + (mobile ? 108 + 76 : 76);
-  const legendX = (mobile ? W - 44 - 40 : gx + gridW) - 5 * 20;
-  const legendY = mobile ? gy + 7 * step + 34 : 90;
-
-  const body = `
-<defs>${grainDefs(t)}
-  <radialGradient id="lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${t.luz}" stop-opacity="${t === THEMES.dark ? 0.32 : 0.26}"/><stop offset="1" stop-color="${t.luz}" stop-opacity="0"/></radialGradient>
-  <clipPath id="gclip"><rect x="${gx - 20}" y="${gy - 20}" width="${gridW + 40}" height="${7 * step + 40}"/></clipPath>
-</defs>
-${backdrop(t, W, H)}
-<g class="ink" style="animation-delay:.25s">${d.text("fi", COPY.ledgerTitle, `x="${mobile ? 42 : 62}" y="92" font-size="${mobile ? 40 : 44}"`)}</g>
-<g class="fade" style="animation-delay:.4s">
-  ${d.text("fi muted", "menos", `x="${legendX - 12}" y="${legendY}" font-size="15" text-anchor="end"`)}
-  ${t.levels.map((c, i) => `<rect x="${legendX + i * 20}" y="${legendY - 13}" width="14" height="14" rx="3" fill="${c}" transform="rotate(${(i % 2 ? 4 : -3)} ${legendX + i * 20 + 7} ${legendY - 6})"/>`).join("")}
-  ${d.text("fi muted", "mais", `x="${legendX + 5 * 20 + 6}" y="${legendY}" font-size="15"`)}
-</g>
-<g class="fade" style="animation-delay:.3s">${months}${days}</g>
-<g>${cells}</g>
-<g clip-path="url(#gclip)"><ellipse class="sweep" cx="${gx - 120}" cy="${gy + 3.5 * step}" rx="150" ry="110" fill="url(#lamp)"/></g>
-${kpi}`;
-  const style = `
-.c{animation:stamp .55s ${SPRING} both;transform-box:fill-box;transform-origin:center}
-@keyframes stamp{from{opacity:0;transform:scale(1.7)}}
-.sweep{animation:sweep 9s ease-in-out 2s infinite}
-@keyframes sweep{0%{transform:translateX(0)}50%{transform:translateX(${r1(gridW + 240)}px)}100%{transform:translateX(0)}}`;
-  return d.render(W, H, body, style, `${cal.totalContributions} contribuições no último ano`);
-}
-
 function closing(t, mobile) {
   const d = new Doc(t);
   const W = mobile ? 600 : 1200, H = mobile ? 350 : 330;
@@ -578,50 +403,19 @@ ${backdrop(t, W, H)}
   return d.render(W, H, body, style, COPY.closing);
 }
 
-async function gql(query, variables) {
-  if (!TOKEN) throw new Error("GITHUB_TOKEN ausente");
-  const res = await fetch("https://api.github.com/graphql", {
-    method: "POST",
-    headers: { Authorization: `bearer ${TOKEN}`, "Content-Type": "application/json", "User-Agent": "profile-build" },
-    body: JSON.stringify({ query, variables }),
-  });
-  const json = await res.json();
-  if (json.errors) throw new Error(JSON.stringify(json.errors));
-  return json.data;
-}
-
-async function loadData() {
-  const repoFields = FEATURED.map(
-    (name, i) => `r${i}: repository(owner:$login, name:"${name}"){name url description isFork stargazerCount forkCount parent{nameWithOwner} primaryLanguage{name color}}`
-  ).join("\n");
-  const data = await gql(
-    `query($login:String!){
-      user(login:$login){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount contributionLevel weekday}}}}}
-      ${repoFields}
-    }`,
-    { login: USER }
-  );
-  return { calendar: data.user.contributionsCollection.contributionCalendar, repos: FEATURED.map((_, i) => data[`r${i}`]).filter(Boolean) };
-}
-
 async function main() {
   await mkdir(OUT, { recursive: true });
-  const { calendar, repos } = await loadData();
   const files = [];
   for (const [mode, t] of Object.entries(THEMES)) {
     for (const mobile of [false, true]) {
       const sfx = `${mode}${mobile ? "-mobile" : ""}`;
       files.push([`header-${sfx}.svg`, await header(t, mobile)]);
       files.push([`house-${sfx}.svg`, house(t, mobile)]);
-      files.push([`workshop-${sfx}.svg`, workshop(t, repos, mobile)]);
-      files.push([`ledger-${sfx}.svg`, ledger(t, calendar, mobile)]);
       files.push([`closing-${sfx}.svg`, closing(t, mobile)]);
     }
   }
   await Promise.all(files.map(([n, c]) => writeFile(join(OUT, n), c)));
-  const kb = files.map(([n, c]) => `${n} ${(Buffer.byteLength(c) / 1024).toFixed(0)}KB`);
-  console.log(kb.join("\n"));
-  console.log(`ok: ${files.length} arquivos, ${calendar.totalContributions} contribuições`);
+  console.log(`ok: ${files.length} arquivos`);
 }
 
 main().catch((e) => {
