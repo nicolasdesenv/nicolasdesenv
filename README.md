@@ -1,31 +1,55 @@
-<!-- ====== HEADER / BANNER ANIMADO ====== -->
-<div align="center">
-
-<a href="https://github.com/nicolasdesenv">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=28&duration=3000&pause=1000&color=6C5CE7&center=true&vCenter=true&width=600&lines=Nicolas+Kennedy;" alt="Typing SVG" />
+<a href="https://cushcreative.com.br">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./dist/header-dark-mobile.svg">
+    <source media="(max-width: 600px)" srcset="./dist/header-light-mobile.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./dist/header-dark.svg">
+    <img alt="Nicolas Kennedy, fundador da Cush Creative. Música, marca e vídeo para artistas, criadores e empresas." src="./dist/header-light.svg" width="100%">
+  </picture>
 </a>
 
-<br/>
+<a href="https://cushcreative.com.br">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./dist/house-dark-mobile.svg">
+    <source media="(max-width: 600px)" srcset="./dist/house-light-mobile.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./dist/house-dark.svg">
+    <img alt="A casa: Estúdio de música, Ateliê, Sala de edição e Oficina" src="./dist/house-light.svg" width="100%">
+  </picture>
+</a>
 
-[![Perfil views](https://komarev.com/ghpvc/?username=nicolasdesenv&label=Visitas%20no%20perfil&color=6c5ce7&style=flat)](https://github.com/nicolasdesenv)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Nicolas%20Kennedy-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nicolas-kennedy-belarmino-dos-santos-8920a736b/)
+<a href="https://github.com/nicolasdesenv?tab=repositories">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./dist/workshop-dark-mobile.svg">
+    <source media="(max-width: 600px)" srcset="./dist/workshop-light-mobile.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./dist/workshop-dark.svg">
+    <img alt="Projetos: valorant-linux-compatibility, creative-for-linux, appbay-launchpad, dual-boot-hibernation" src="./dist/workshop-light.svg" width="100%">
+  </picture>
+</a>
 
-</div>
+<p align="center"><sub>
+  <a href="https://github.com/nicolasdesenv/valorant-linux-compatibility">valorant-linux-compatibility</a> &nbsp;·&nbsp;
+  <a href="https://github.com/nicolasdesenv/creative-for-linux">creative-for-linux</a> &nbsp;·&nbsp;
+  <a href="https://github.com/nicolasdesenv/appbay-launchpad">appbay-launchpad</a> &nbsp;·&nbsp;
+  <a href="https://github.com/nicolasdesenv/dual-boot-hibernation">dual-boot-hibernation</a>
+</sub></p>
 
-<div align="center">
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./dist/ledger-dark-mobile.svg">
+  <source media="(max-width: 600px)" srcset="./dist/ledger-light-mobile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./dist/ledger-dark.svg">
+  <img alt="Livro de ponto: contribuições do último ano" src="./dist/ledger-light.svg" width="100%">
+</picture>
 
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JSON](https://img.shields.io/badge/JSON-000000?style=for-the-badge&logo=json&logoColor=white)
+<a href="https://cushcreative.com.br">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./dist/closing-dark-mobile.svg">
+    <source media="(max-width: 600px)" srcset="./dist/closing-light-mobile.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./dist/closing-dark.svg">
+    <img alt="Entra. A casa é sua." src="./dist/closing-light.svg" width="100%">
+  </picture>
+</a>
 
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
-![VS Code](https://img.shields.io/badge/VS%20Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white)
-![Counter Strike](https://img.shields.io/badge/CS2%20%2F%20CS%3AGO-FFB300?style=for-the-badge&logo=counter-strike&logoColor=black)
-
-</div>
-
-
----
+<p align="center"><sub>
+  <a href="https://cushcreative.com.br">cushcreative.com.br</a> &nbsp;·&nbsp;
+  <a href="https://instagram.com/cush.creative">@cush.creative</a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/nicolas-kennedy-belarmino-dos-santos-8920a736b/">LinkedIn</a>
+</sub></p>
