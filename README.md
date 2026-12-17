@@ -2,11 +2,15 @@
 
 # Nicolas Kennedy
 
-### Fundador da Cush Creative
+### Cush Creative
 
 Música, marca e vídeo para artistas, criadores e empresas. No tempo livre, ferramentas para a comunidade.
 
-[Cush Creative](https://cushcreative.com.br) · [KAIZAI](https://kaizai.com.br/) · [Spotify](https://open.spotify.com/intl-pt/artist/125ql6PsENg6fQ3FMyUQPt) · [Instagram](https://instagram.com/cush.creative) · [LinkedIn](https://www.linkedin.com/in/nicolas-kennedy-belarmino-dos-santos-8920a736b/)
+<a href="https://cushcreative.com.br"><img src="assets/icons/cush.svg" width="40" alt="Cush Creative"></a>&nbsp;
+<a href="https://kaizai.com.br/"><img src="assets/icons/kaizai.svg" width="40" alt="KAIZAI"></a>&nbsp;
+<a href="https://open.spotify.com/intl-pt/artist/125ql6PsENg6fQ3FMyUQPt"><img src="assets/icons/spotify.svg" width="40" alt="Spotify"></a>&nbsp;
+<a href="https://instagram.com/cush.creative"><img src="assets/icons/instagram.svg" width="40" alt="Instagram"></a>&nbsp;
+<a href="https://www.linkedin.com/in/nicolas-kennedy-belarmino-dos-santos-8920a736b/"><img src="assets/icons/linkedin.svg" width="40" alt="LinkedIn"></a>
 
 </div>
 
@@ -16,7 +20,14 @@ Música, marca e vídeo para artistas, criadores e empresas. No tempo livre, fer
 
 **O lar dos artistas.** Estúdio de música, marca e vídeo. O site é uma casa: cada porta é um serviço.
 
-[![Entrada do site da Cush Creative](assets/cush-creative.jpg)](https://cushcreative.com.br)
+<a href="https://cushcreative.com.br">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/closing-dark-mobile.svg">
+    <source media="(max-width: 600px)" srcset="./assets/closing-light-mobile.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/closing-dark.svg">
+    <img alt="Entra. A casa é sua." src="./assets/closing-light.svg" width="100%">
+  </picture>
+</a>
 
 **[Site](https://cushcreative.com.br)** · **[Instagram](https://instagram.com/cush.creative)** · **[Pedir orçamento](https://cushcreative.com.br)**
 
